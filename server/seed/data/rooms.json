@@ -1,0 +1,110 @@
+{
+  "coordinateSystem": "Room interior spans x∈[0,6], z∈[0,5], floor y=0, ceiling y=2.7. Back wall at z=0, left wall at x=0. Models face +z at rotation 0. Items reference products by productSlug (resolved to ids by the seeder).",
+  "rooms": [
+    {
+      "name": "The Seren Living Room",
+      "slug": "seren-living",
+      "tagline": "Ivory bouclé, honed marble and walnut in afternoon light.",
+      "description": "A low, linear composition built around the Seren Sofa. Soft textures absorb sound and light, while the marble Halcyon table and walnut Lugo sideboard give the room its quiet structure.",
+      "displayOrder": 0,
+      "palette": { "floor": "#C7A983", "floorMaterial": "oak", "wall": "#F1EBE1", "wallAccent": "#E6DCCB", "trim": "#F7F4EE", "rug": "#D9CDBC", "ceiling": "#F7F4EE", "lighting": "day" },
+      "camera": { "position": [5.4, 1.7, 7.2], "target": [2.9, 0.8, 1.9], "fov": 40 },
+      "items": [
+        { "productSlug": "nordis-rug", "modelKey": "rug", "label": "Nordis Rug", "position": [3.1, 0, 2.7], "rotation": 0, "scale": [1.35, 1, 1.35], "zones": { "body": { "hex": "#D9CDBC" } } },
+        { "productSlug": "seren-sofa", "modelKey": "sofa", "label": "Seren Sofa", "position": [3.1, 0, 1.05], "rotation": 0, "scale": [1, 1, 1], "zones": { "upholstery": { "hex": "#E9E2D4", "material": "boucle" }, "legs": { "material": "walnut" } }, "featured": true },
+        { "productSlug": "halcyon-coffee-table", "modelKey": "coffeeTable", "label": "Halcyon Coffee Table", "position": [3.1, 0, 2.55], "rotation": 0, "scale": [1, 1, 1], "zones": { "top": { "material": "marble" }, "legs": { "material": "walnut" } }, "featured": true },
+        { "productSlug": "cloud-armchair", "modelKey": "armchair", "label": "Cloud Armchair", "position": [1.35, 0, 2.55], "rotation": 1.2, "scale": [1, 1, 1], "zones": { "upholstery": { "hex": "#EFE8DC", "material": "boucle" }, "legs": { "material": "brass" } }, "featured": true },
+        { "productSlug": "orbit-side-table", "modelKey": "sideTable", "label": "Orbit Side Table", "position": [1.25, 0, 1.45], "rotation": 0.4, "scale": [1, 1, 1], "zones": { "top": { "material": "walnut" }, "legs": { "material": "brass" } } },
+        { "productSlug": "lumen-table-lamp", "modelKey": "tableLamp", "label": "Lumen Table Lamp", "position": [1.25, 0.5, 1.45], "rotation": 0, "scale": [0.8, 0.8, 0.8], "zones": { "shade": { "material": "linen" }, "legs": { "material": "ceramic" } } },
+        { "productSlug": "lugo-sideboard", "modelKey": "sideboard", "label": "Lugo Sideboard", "position": [4.7, 0, 0.3], "rotation": 0, "scale": [0.78, 1, 1], "zones": { "body": { "material": "oak" }, "legs": { "material": "blackMetal" } }, "featured": true },
+        { "productSlug": "terra-ceramic-vase", "modelKey": "vase", "label": "Terra Ceramic Vase", "position": [4.45, 0.72, 0.3], "rotation": 0, "scale": [1, 1, 1], "zones": { "body": { "hex": "#D7C8B2" } } },
+        { "productSlug": "etna-stoneware-bowl", "modelKey": "bowl", "label": "Etna Stoneware Bowl", "position": [5.0, 0.72, 0.3], "rotation": 0, "scale": [1, 1, 1], "zones": { "body": { "hex": "#A99A86" } } },
+        { "productSlug": "atlas-art-print", "modelKey": "art", "label": "Atlas Art Print", "position": [4.7, 1.75, 0.03], "rotation": 0, "scale": [0.85, 0.85, 0.85], "zones": { "body": { "hex": "#CDBBA0" }, "frame": { "material": "oak" } } },
+        { "productSlug": "terra-floor-lamp", "modelKey": "floorLamp", "label": "Terra Floor Lamp", "position": [5.45, 0, 1.3], "rotation": 0, "scale": [1, 1, 1], "zones": { "shade": { "material": "paper" }, "legs": { "material": "oak" } }, "featured": true },
+        { "productSlug": "halo-pendant", "modelKey": "pendant", "label": "Halo Pendant", "position": [3.1, 0, 2.55], "rotation": 0, "scale": [1, 1, 1], "zones": { "shade": { "material": "brass" } } },
+        { "productSlug": "linen-cushion-set", "modelKey": "cushion", "label": "Linen Cushion Set", "position": [2.3, 0.42, 0.95], "rotation": 0.2, "scale": [1, 1, 1], "zones": { "body": { "hex": "#D7C8B2" } } },
+        { "productSlug": "linen-cushion-set", "modelKey": "cushion", "label": "Linen Cushion Set", "position": [3.9, 0.42, 0.95], "rotation": -0.25, "scale": [1, 1, 1], "zones": { "body": { "hex": "#A58B68" } } },
+        { "productSlug": "vert-olive-tree", "modelKey": "plant", "label": "Vert Olive Tree", "position": [0.55, 0, 4.3], "rotation": 0, "scale": [1, 1, 1], "zones": { "pot": { "material": "ceramic" } } },
+        { "productSlug": "alabaster-mirror", "modelKey": "mirror", "label": "Alabaster Mirror", "position": [5.96, 0, 3.3], "rotation": -1.5708, "scale": [1, 1, 1], "zones": { "frame": { "material": "brass" } } }
+      ]
+    },
+    {
+      "name": "The Nocturnal Lounge",
+      "slug": "nocturnal-lounge",
+      "tagline": "Espresso leather and brass, lit only by lamps.",
+      "description": "For evenings that stretch past midnight. Deep espresso leather, a smoked oak floor and brass accents that catch every lamp in the room.",
+      "displayOrder": 1,
+      "palette": { "floor": "#5C4632", "floorMaterial": "walnut", "wall": "#3A322B", "wallAccent": "#2E2722", "trim": "#302820", "rug": "#4A4038", "ceiling": "#2E2722", "lighting": "night" },
+      "camera": { "position": [5.6, 1.8, 7.4], "target": [2.9, 0.9, 2.0], "fov": 40 },
+      "items": [
+        { "productSlug": "nordis-rug", "modelKey": "rug", "label": "Nordis Rug", "position": [3.1, 0, 2.7], "rotation": 0, "scale": [1.35, 1, 1.35], "zones": { "body": { "hex": "#4A4038" } } },
+        { "productSlug": "seren-sofa", "modelKey": "sofa", "label": "Seren Sofa", "position": [3.2, 0, 1.1], "rotation": 0, "scale": [1, 1, 1], "zones": { "upholstery": { "hex": "#302820", "material": "velvet" }, "legs": { "material": "blackMetal" } }, "featured": true },
+        { "productSlug": "halcyon-coffee-table", "modelKey": "coffeeTable", "label": "Halcyon Coffee Table", "position": [3.2, 0, 2.6], "rotation": 0, "scale": [1, 1, 1], "zones": { "top": { "material": "walnut" }, "legs": { "material": "blackMetal" } } },
+        { "productSlug": "aria-lounge-chair", "modelKey": "armchair", "label": "Aria Lounge Chair", "position": [1.4, 0, 2.7], "rotation": 1.1, "scale": [1, 1, 1], "zones": { "upholstery": { "hex": "#7A5A3E", "material": "leather" }, "legs": { "material": "walnut" } }, "featured": true },
+        { "productSlug": "mesa-tv-console", "modelKey": "sideboard", "label": "Mesa TV Console", "position": [0.28, 0, 2.6], "rotation": 1.5708, "scale": [0.78, 1, 1], "zones": { "body": { "material": "walnut" }, "legs": { "material": "blackMetal" } } },
+        { "productSlug": "atlas-art-print", "modelKey": "art", "label": "Atlas Art Print", "position": [0.03, 1.7, 2.6], "rotation": 1.5708, "scale": [1, 1, 1], "zones": { "body": { "hex": "#A58B68" }, "frame": { "material": "walnut" } } },
+        { "productSlug": "cascade-floor-lamp", "modelKey": "floorLamp", "label": "Cascade Floor Lamp", "position": [5.35, 0, 1.35], "rotation": 0, "scale": [1, 1, 1], "zones": { "shade": { "material": "glass" }, "legs": { "material": "brass" } }, "featured": true },
+        { "productSlug": "dome-pendant", "modelKey": "pendant", "label": "Dome Pendant", "position": [3.2, 0, 2.6], "rotation": 0, "scale": [1, 1, 1], "zones": { "shade": { "material": "blackMetal" } } },
+        { "productSlug": "ferra-candle-holders", "modelKey": "vase", "label": "Ferra Candle Holders", "position": [3.0, 0.38, 2.5], "rotation": 0, "scale": [0.5, 0.6, 0.5], "zones": { "body": { "material": "blackMetal" } } },
+        { "productSlug": "lugo-sideboard", "modelKey": "sideboard", "label": "Lugo Sideboard", "position": [4.6, 0, 0.3], "rotation": 0, "scale": [0.78, 1, 1], "zones": { "body": { "material": "walnut" }, "legs": { "material": "brass" } } },
+        { "productSlug": "terra-ceramic-vase", "modelKey": "vase", "label": "Terra Ceramic Vase", "position": [4.3, 0.72, 0.3], "rotation": 0, "scale": [1, 1, 1], "zones": { "body": { "hex": "#302820" } } },
+        { "productSlug": "verde-trailing-plant", "modelKey": "plant", "label": "Verde Trailing Plant", "position": [0.5, 0, 4.4], "rotation": 0, "scale": [1, 1, 1], "zones": { "pot": { "material": "ceramic" } } },
+        { "productSlug": "alabaster-mirror", "modelKey": "mirror", "label": "Alabaster Mirror", "position": [5.96, 0, 3.5], "rotation": -1.5708, "scale": [1, 1, 1], "zones": { "frame": { "material": "blackMetal" } } },
+        { "productSlug": "alpine-wool-throw", "modelKey": "cushion", "label": "Alpine Wool Throw", "position": [3.9, 0.42, 1.0], "rotation": 0.3, "scale": [0.8, 0.6, 0.8], "zones": { "body": { "hex": "#A58B68" } } }
+      ]
+    },
+    {
+      "name": "The Somnus Bedroom",
+      "slug": "somnus-bedroom",
+      "tagline": "Washed linen and pale ash for slow mornings.",
+      "description": "A Scandinavian bedroom in washed linen and pale ash. The Somnus bed is paired with Ludo nightstands and the Aura bedside lamp, dimmed to a whisper.",
+      "displayOrder": 2,
+      "palette": { "floor": "#D9C9AE", "floorMaterial": "ash", "wall": "#F4F0E8", "wallAccent": "#E9E1D3", "trim": "#FAF8F4", "rug": "#E6DDCF", "ceiling": "#FAF8F4", "lighting": "evening" },
+      "camera": { "position": [5.2, 1.7, 7.0], "target": [3.0, 0.8, 1.9], "fov": 40 },
+      "items": [
+        { "productSlug": "nordis-rug", "modelKey": "rug", "label": "Nordis Rug", "position": [3.0, 0, 2.4], "rotation": 0, "scale": [1.1, 1, 1.2], "zones": { "body": { "hex": "#E6DDCF" } } },
+        { "productSlug": "somnus-bed", "modelKey": "bed", "label": "Somnus Bed", "position": [3.0, 0, 1.2], "rotation": 0, "scale": [1, 1, 1], "zones": { "upholstery": { "hex": "#E4DACB", "material": "linen" }, "linen": { "hex": "#F2ECE2" }, "legs": { "material": "ash" } }, "featured": true },
+        { "productSlug": "ludo-nightstand", "modelKey": "nightstand", "label": "Ludo Nightstand", "position": [1.95, 0, 1.2], "rotation": 0, "scale": [1, 1, 1], "zones": { "body": { "material": "ash" }, "legs": { "material": "ash" } } },
+        { "productSlug": "ludo-nightstand", "modelKey": "nightstand", "label": "Ludo Nightstand", "position": [4.05, 0, 1.2], "rotation": 0, "scale": [1, 1, 1], "zones": { "body": { "material": "ash" }, "legs": { "material": "ash" } } },
+        { "productSlug": "aura-bedside-lamp", "modelKey": "tableLamp", "label": "Aura Bedside Lamp", "position": [4.05, 0.55, 1.2], "rotation": 0, "scale": [0.9, 0.9, 0.9], "zones": { "shade": { "material": "glass" }, "legs": { "material": "brass" } }, "featured": true },
+        { "productSlug": "nyx-bench", "modelKey": "bench", "label": "Nyx Bench", "position": [3.0, 0, 2.85], "rotation": 0, "scale": [1, 1, 1], "zones": { "upholstery": { "hex": "#E4DACB", "material": "boucle" }, "legs": { "material": "ash" } }, "featured": true },
+        { "productSlug": "calm-weighted-throw", "modelKey": "cushion", "label": "Calm Weighted Throw", "position": [3.0, 0.46, 2.85], "rotation": 0.1, "scale": [0.9, 0.5, 0.9], "zones": { "body": { "hex": "#A58B68" } } },
+        { "productSlug": "solene-dresser", "modelKey": "sideboard", "label": "Solene Dresser", "position": [0.28, 0, 3.3], "rotation": 1.5708, "scale": [0.67, 0.9, 1], "zones": { "body": { "material": "ash" }, "legs": { "material": "ash" } } },
+        { "productSlug": "atlas-art-print", "modelKey": "art", "label": "Atlas Art Print", "position": [0.03, 1.7, 3.3], "rotation": 1.5708, "scale": [0.9, 0.9, 0.9], "zones": { "body": { "hex": "#E9E1D3" }, "frame": { "material": "ash" } } },
+        { "productSlug": "atlas-art-print", "modelKey": "art", "label": "Atlas Art Print", "position": [3.0, 1.95, 0.03], "rotation": 0, "scale": [0.8, 0.8, 0.8], "zones": { "body": { "hex": "#D7C8B2" }, "frame": { "material": "ash" } } },
+        { "productSlug": "vert-olive-tree", "modelKey": "plant", "label": "Vert Olive Tree", "position": [5.45, 0, 4.3], "rotation": 0, "scale": [0.9, 0.9, 0.9], "zones": { "pot": { "material": "ceramic" } } },
+        { "productSlug": "halo-pendant", "modelKey": "pendant", "label": "Halo Pendant", "position": [3.0, 0, 3.3], "rotation": 0, "scale": [0.8, 0.8, 0.8], "zones": { "shade": { "material": "brass" } } },
+        { "productSlug": "alabaster-mirror", "modelKey": "mirror", "label": "Alabaster Mirror", "position": [5.96, 0, 2.4], "rotation": -1.5708, "scale": [1, 1, 1], "zones": { "frame": { "material": "oak" } } }
+      ]
+    },
+    {
+      "name": "The Gallery Dining Room",
+      "slug": "gallery-dining",
+      "tagline": "Solid oak under a single ring of brass.",
+      "description": "A dining room built for long lunches. The Ellipse table seats eight, each Lyon chair upholstered in vegetable-tanned leather, beneath the Halo pendant.",
+      "displayOrder": 3,
+      "palette": { "floor": "#BFA88B", "floorMaterial": "oak", "wall": "#EFE9DF", "wallAccent": "#E3D9C8", "trim": "#F7F4EE", "rug": "#D2C5B1", "ceiling": "#F7F4EE", "lighting": "evening" },
+      "camera": { "position": [5.3, 1.9, 7.3], "target": [3.0, 0.9, 2.2], "fov": 40 },
+      "items": [
+        { "productSlug": "nordis-rug", "modelKey": "rug", "label": "Nordis Rug", "position": [3.0, 0, 2.4], "rotation": 0, "scale": [1.2, 1, 1.3], "zones": { "body": { "hex": "#D2C5B1" } } },
+        { "productSlug": "ellipse-dining-table", "modelKey": "diningTable", "label": "Ellipse Dining Table", "position": [3.0, 0, 2.4], "rotation": 0, "scale": [1, 1, 1], "zones": { "top": { "material": "oak" }, "legs": { "material": "oak" } }, "featured": true },
+        { "productSlug": "lyon-carver-chair", "modelKey": "diningChair", "label": "Lyon Carver Chair", "position": [2.3, 0, 1.75], "rotation": 0, "scale": [1, 1, 1], "zones": { "upholstery": { "hex": "#7A5A3E", "material": "leather" }, "legs": { "material": "walnut" } }, "featured": true },
+        { "productSlug": "lyon-carver-chair", "modelKey": "diningChair", "label": "Lyon Carver Chair", "position": [3.0, 0, 1.75], "rotation": 0, "scale": [1, 1, 1], "zones": { "upholstery": { "hex": "#7A5A3E", "material": "leather" }, "legs": { "material": "walnut" } } },
+        { "productSlug": "lyon-carver-chair", "modelKey": "diningChair", "label": "Lyon Carver Chair", "position": [3.7, 0, 1.75], "rotation": 0, "scale": [1, 1, 1], "zones": { "upholstery": { "hex": "#7A5A3E", "material": "leather" }, "legs": { "material": "walnut" } } },
+        { "productSlug": "vega-dining-chair", "modelKey": "diningChair", "label": "Vega Dining Chair", "position": [2.3, 0, 3.05], "rotation": 3.1416, "scale": [1, 1, 1], "zones": { "upholstery": { "hex": "#E9E2D4", "material": "linen" }, "legs": { "material": "oak" } } },
+        { "productSlug": "vega-dining-chair", "modelKey": "diningChair", "label": "Vega Dining Chair", "position": [3.0, 0, 3.05], "rotation": 3.1416, "scale": [1, 1, 1], "zones": { "upholstery": { "hex": "#E9E2D4", "material": "linen" }, "legs": { "material": "oak" } } },
+        { "productSlug": "vega-dining-chair", "modelKey": "diningChair", "label": "Vega Dining Chair", "position": [3.7, 0, 3.05], "rotation": 3.1416, "scale": [1, 1, 1], "zones": { "upholstery": { "hex": "#E9E2D4", "material": "linen" }, "legs": { "material": "oak" } } },
+        { "productSlug": "halo-pendant", "modelKey": "pendant", "label": "Halo Pendant", "position": [3.0, 0, 2.4], "rotation": 0, "scale": [1.2, 1, 1.2], "zones": { "shade": { "material": "brass" } }, "featured": true },
+        { "productSlug": "lugo-sideboard", "modelKey": "sideboard", "label": "Lugo Sideboard", "position": [3.0, 0, 0.3], "rotation": 0, "scale": [0.78, 1, 1], "zones": { "body": { "material": "walnut" }, "legs": { "material": "blackMetal" } }, "featured": true },
+        { "productSlug": "ceram-vase-collection", "modelKey": "vase", "label": "Ceram Vase Collection", "position": [2.5, 0.72, 0.3], "rotation": 0, "scale": [1, 1, 1], "zones": { "body": { "hex": "#EFE8DC" } } },
+        { "productSlug": "form-serving-bowl", "modelKey": "bowl", "label": "Form Serving Bowl", "position": [3.0, 0.75, 2.4], "rotation": 0, "scale": [1, 1, 1], "zones": { "body": { "hex": "#EFE8DC" } } },
+        { "productSlug": "ferra-candle-holders", "modelKey": "vase", "label": "Ferra Candle Holders", "position": [3.3, 0.72, 0.3], "rotation": 0, "scale": [0.5, 0.6, 0.5], "zones": { "body": { "material": "blackMetal" } } },
+        { "productSlug": "atlas-art-print", "modelKey": "art", "label": "Atlas Art Print", "position": [1.3, 1.6, 0.03], "rotation": 0, "scale": [0.8, 0.8, 0.8], "zones": { "body": { "hex": "#CDBBA0" }, "frame": { "material": "oak" } } },
+        { "productSlug": "atlas-art-print", "modelKey": "art", "label": "Atlas Art Print", "position": [4.7, 1.6, 0.03], "rotation": 0, "scale": [0.8, 0.8, 0.8], "zones": { "body": { "hex": "#A58B68" }, "frame": { "material": "walnut" } } },
+        { "productSlug": "terra-floor-lamp", "modelKey": "floorLamp", "label": "Terra Floor Lamp", "position": [0.5, 0, 4.4], "rotation": 0, "scale": [1, 1, 1], "zones": { "shade": { "material": "paper" }, "legs": { "material": "oak" } } },
+        { "productSlug": "alabaster-mirror", "modelKey": "mirror", "label": "Alabaster Mirror", "position": [5.96, 0, 2.6], "rotation": -1.5708, "scale": [1, 1, 1], "zones": { "frame": { "material": "brass" } } },
+        { "productSlug": "vert-olive-tree", "modelKey": "plant", "label": "Vert Olive Tree", "position": [5.4, 0, 4.3], "rotation": 0, "scale": [1, 1, 1], "zones": { "pot": { "material": "ceramic" } } }
+      ]
+    }
+  ]
+}
