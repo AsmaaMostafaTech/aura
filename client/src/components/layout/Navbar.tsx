@@ -110,7 +110,7 @@ export function Navbar() {
           </button>
 
           {/* Centre: wordmark */}
-          <Link to="/" className="absolute left-1/2 -translate-x-1/2 font-display text-[22px] leading-none tracking-[0.38em] sm:text-[26px]" aria-label="AURA home" style={{ textIndent: '0.38em' }}>
+          <Link to="/" className="absolute left-14 font-display text-[22px] sm:left-1/2 sm:-translate-x-1/2 leading-none tracking-[0.38em] sm:text-[26px]" aria-label="AURA home" style={{ textIndent: '0.38em' }}>
             AURA
           </Link>
 
