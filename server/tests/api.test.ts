@@ -61,8 +61,15 @@ const address = {
   phone: '+1 503 555 0100',
 };
 
+/** Only used by the in-memory test database. */
+const TEST_PASSWORD = 'test-only-password-1';
+
 beforeAll(async () => {
   process.env.RATE_LIMIT_ENABLED = 'false';
+  process.env.SEED_ADMIN_EMAIL = 'admin@aura.studio';
+  process.env.SEED_ADMIN_PASSWORD = TEST_PASSWORD;
+  process.env.SEED_DESIGNER_PASSWORD = TEST_PASSWORD;
+  process.env.SEED_CUSTOMER_PASSWORD = TEST_PASSWORD;
   uploadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aura-uploads-'));
   db = await createDb({ dbClient: 'sqlite', sqlitePath: ':memory:', mysql: { host: '', port: 0, user: '', password: '', database: '' } });
   app = await createApp({ db, env: { sqlitePath: ':memory:', uploadDir, rateLimit: { enabled: false, authLimit: 20, authWindowMs: 900000, assistantLimit: 30, assistantWindowMs: 900000 } } });
@@ -107,10 +114,10 @@ describe('auth', () => {
   });
 
   it('admin + customer logins from the seed', async () => {
-    cookieJar.set('admin', await login('designer@aura.studio', 'AuraDesign2026!'));
-    cookieJar.set('superadmin', await login('admin@aura.studio', 'AuraAdmin2026!'));
-    cookieJar.set('maya', await login('maya.thornton@gmail.com', 'Customer2026!'));
-    cookieJar.set('daniel', await login('daniel.okafor@outlook.com', 'Customer2026!'));
+    cookieJar.set('admin', await login('designer@aura.studio', TEST_PASSWORD));
+    cookieJar.set('superadmin', await login('admin@aura.studio', TEST_PASSWORD));
+    cookieJar.set('maya', await login('maya.thornton@gmail.com', TEST_PASSWORD));
+    cookieJar.set('daniel', await login('daniel.okafor@outlook.com', TEST_PASSWORD));
   });
 });
 
@@ -436,5 +443,13 @@ describe('misc', () => {
     expect(reset.body).toEqual({ ok: true });
     expect((await call('POST', '/api/auth/login', { body: { email: 'maya.thornton@gmail.com', password: 'NewPassword2026!' } })).status).toBe(200);
     expect((await call('POST', '/api/auth/reset-password', { body: { token, password: 'AnotherPass2026!' } })).status).toBe(400);
+  });
+
+  it('never returns a reset link in production, whether or not the account exists', async () => {
+    const { requestPasswordReset } = await import('../src/services/auth');
+    const { loadEnv } = await import('../src/config/env');
+    const prod = { ...loadEnv(), isProduction: true, mailEnabled: false };
+    expect(await requestPasswordReset(db, prod, 'admin@aura.studio')).toEqual({ emailUnavailable: true });
+    expect(await requestPasswordReset(db, prod, 'nobody@example.com')).toEqual({ emailUnavailable: true });
   });
 });

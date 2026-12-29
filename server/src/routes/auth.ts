@@ -91,7 +91,7 @@ export function authRoutes(ctx: AppContext): Router {
     asyncHandler(async (req, res) => {
       const { email: inputEmail } = req.body as z.infer<typeof forgotSchema>;
       const result = await requestPasswordReset(ctx.db, ctx.env, inputEmail);
-      res.json({ ok: true, ...(result.devResetUrl ? { devResetUrl: result.devResetUrl } : {}) });
+      res.json({ ok: true, ...result });
     }),
   );
 

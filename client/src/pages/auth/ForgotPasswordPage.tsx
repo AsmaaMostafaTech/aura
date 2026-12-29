@@ -29,6 +29,10 @@ export default function ForgotPasswordPage() {
     setFormError(null);
     try {
       const res = await authApi.forgotPassword(v.email.trim().toLowerCase());
+      if (res.emailUnavailable) {
+        setFormError('Password reset by email is not available on this demo site.');
+        return;
+      }
       setSent(v.email.trim().toLowerCase());
       setDevUrl(res.devResetUrl ?? null);
       toast({ title: 'Reset link sent', description: 'Check your inbox for a link to choose a new password.', kind: 'success' });

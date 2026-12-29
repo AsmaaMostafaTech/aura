@@ -44,15 +44,16 @@ The API detects an empty database on first boot and seeds it automatically (47 p
 rooms, 16 users, ~170 reviews, ~70 orders, coupons, saved room designs). Images are served from
 `server/uploads/seed/`.
 
-**Demo accounts** (seeded)
+**Seeded accounts**
 
-| Role | Email | Password |
+| Role | Email | Password variable |
 |---|---|---|
-| Super admin | `admin@aura.studio` | `AuraAdmin2026!` |
-| Admin | `designer@aura.studio` | `AuraDesign2026!` |
-| Customer | `ava.laurent@example.com` | `Customer2026!` |
+| Super admin | `admin@aura.studio` (or `SEED_ADMIN_EMAIL`) | `SEED_ADMIN_PASSWORD` |
+| Admin | `designer@aura.studio` | `SEED_DESIGNER_PASSWORD` |
+| Sample customers | listed in `server/src/seed/seed.ts` | `SEED_CUSTOMER_PASSWORD` |
 
-All 14 seeded customers use the password `Customer2026!`; the seeder prints the full list.
+Set these in `server/.env` before seeding. If one is missing, a random password is created and, in local
+development only, printed in the console.
 Coupons: `WELCOME10` (10 %), `AURA15` (15 % over $1,000), `FREESHIP` (free delivery), `STUDIO25` (expired — shows the invalid state).
 
 ### Production build
@@ -90,7 +91,8 @@ Switching back to SQLite: set `DB_CLIENT=sqlite` (default) — the schema files 
 | `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `AI_MODEL` | – / `https://api.openai.com/v1` / `gpt-4o-mini` | AURA Design Intelligence (any OpenAI-compatible endpoint: OpenAI, Z.AI GLM, OpenRouter…). When unset the assistant shows an honest "API key required" state |
 | `CLOUDINARY_URL` | – | Image uploads to Cloudinary; otherwise local `server/uploads` |
 | `UPLOAD_DIR` | `./uploads` | Local upload folder |
-| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | `admin@aura.studio` / `AuraAdmin2026!` | Seeded super admin |
+| `SEED_ADMIN_EMAIL` | `admin@aura.studio` | Seeded super admin email |
+| `SEED_ADMIN_PASSWORD`, `SEED_DESIGNER_PASSWORD`, `SEED_CUSTOMER_PASSWORD` | random | Passwords of the seeded accounts |
 
 Copy `server/.env.example` for the full annotated list.
 

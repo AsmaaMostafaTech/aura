@@ -193,7 +193,6 @@ function Hero() {
             className="mt-7 hidden gap-7 border-t border-line pt-5 lg:flex"
           >
             {[
-              ['4.9 / 5', '2,400+ reviews'],
               ['15 years', 'Frame guarantee'],
               ['2–4 weeks', 'White-glove delivery'],
             ].map(([v, l]) => (

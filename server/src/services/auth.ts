@@ -137,7 +137,11 @@ function sha256(value: string): string {
   return crypto.createHash('sha256').update(value).digest('hex');
 }
 
-export async function requestPasswordReset(db: Db, env: Env, email: string): Promise<{ devResetUrl?: string }> {
+export async function requestPasswordReset(db: Db, env: Env, email: string): Promise<{ devResetUrl?: string; emailUnavailable?: boolean }> {
+  // The link itself is only handed back on a developer's machine. On a public site that
+  // would let anyone take over an account just by typing its email.
+  const mayShowLink = !env.isProduction && !process.env.VERCEL;
+  if (!env.mailEnabled && !mayShowLink) return { emailUnavailable: true };
   const user = await findUserByEmail(db, email);
   if (!user) return {}; // never reveal whether the account exists
   const token = randomToken(32);
@@ -154,7 +158,7 @@ export async function requestPasswordReset(db: Db, env: Env, email: string): Pro
     text: `Hello ${user.name},\n\nWe received a request to reset your AURA password. The link below is valid for ${RESET_TOKEN_TTL_MINUTES} minutes:\n\n${resetUrl}\n\nIf you did not request this, you can safely ignore this email.`,
     html: `<p>Hello ${user.name},</p><p>We received a request to reset your AURA password. The link below is valid for ${RESET_TOKEN_TTL_MINUTES} minutes:</p><p><a href="${resetUrl}">Reset my password</a></p><p>If you did not request this, you can safely ignore this email.</p>`,
   });
-  if (!sent.delivered) return { devResetUrl: resetUrl };
+  if (!sent.delivered && mayShowLink) return { devResetUrl: resetUrl };
   return {};
 }
 

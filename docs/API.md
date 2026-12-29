@@ -17,7 +17,7 @@ Config: `GET /api/config` → `{ payment: PaymentConfig, googleAuth: boolean, as
 | POST | /auth/logout | – | clears cookie → `{ ok: true }` |
 | GET | /auth/me | user | → `User` |
 | PUT | /auth/profile | user | `{ name?, phone?, currentPassword?, newPassword? }` → `User` (422 if currentPassword wrong) |
-| POST | /auth/forgot-password | – | `{ email }` → `{ ok: true, devResetUrl?: string }` (always ok; devResetUrl only when mail is unconfigured) |
+| POST | /auth/forgot-password | – | `{ email }` → `{ ok: true, devResetUrl?: string }` (always ok; devResetUrl only in local development when mail is unconfigured; `emailUnavailable: true` in production without mail) |
 | POST | /auth/reset-password | – | `{ token, password }` → `{ ok: true }` |
 | GET | /auth/google | – | 302 to Google (501 `{ error }` when GOOGLE_CLIENT_ID missing) |
 | GET | /auth/google/callback | – | exchanges code, sets cookie, 302 to `/auth/google/success` |

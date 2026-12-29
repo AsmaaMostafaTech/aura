@@ -43,7 +43,7 @@ export const authApi = {
   signup: (name: string, email: string, password: string) => post<AuthResponse>('/auth/signup', { name, email, password }),
   logout: () => post<{ ok: true }>('/auth/logout'),
   updateProfile: (body: { name?: string; phone?: string; currentPassword?: string; newPassword?: string }) => put<User>('/auth/profile', body),
-  forgotPassword: (email: string) => post<{ ok: true; devResetUrl?: string }>('/auth/forgot-password', { email }),
+  forgotPassword: (email: string) => post<{ ok: true; devResetUrl?: string; emailUnavailable?: boolean }>('/auth/forgot-password', { email }),
   resetPassword: (token: string, password: string) => post<{ ok: true }>('/auth/reset-password', { token, password }),
 };
 

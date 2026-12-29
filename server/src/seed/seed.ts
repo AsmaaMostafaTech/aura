@@ -4,6 +4,7 @@
  * designs). `seedIfEmpty` runs it on boot when the users table is empty.
  * Works on both drivers (sqlite + mysql) through the Db interface.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PLANNER_TEMPLATES } from '../../../shared/src/constants';
@@ -94,7 +95,17 @@ const CUSTOMERS: { name: string; email: string }[] = [
   { name: 'Grace Adeyemi', email: 'grace.adeyemi@yahoo.com' },
   { name: 'Henry Calloway', email: 'henry.calloway@icloud.com' },
 ];
-const CUSTOMER_PASSWORD = 'Customer2026!';
+
+/** Password for seeded accounts: from the environment, otherwise random. Never hard-coded. */
+function seedPassword(key: string, who: string, log: (message: string) => void): string {
+  const configured = (process.env[key] ?? '').trim();
+  if (configured) return configured;
+  const generated = crypto.randomBytes(12).toString('base64url');
+  if (!process.env.VERCEL && process.env.NODE_ENV !== 'production') {
+    log(`${who} password: ${generated} (set ${key} to choose your own)`);
+  }
+  return generated;
+}
 
 const ADDRESSES = [
   { line1: '148 Willow Lane', city: 'Portland', state: 'OR', postalCode: '97209' },
@@ -275,11 +286,13 @@ export async function resetAndSeed(db: Db, opts: SeedOptions): Promise<SeedSumma
     await db.run("INSERT INTO users (id, name, email, password_hash, role, phone, avatar_url, provider, provider_id, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, NULL, NULL, 'local', NULL, 'active', ?, ?)", [id, name, email.toLowerCase(), await hashFor(password), role, at, at]);
     return id;
   };
-  await insertUser('Ava Laurent', 'admin@aura.studio', 'AuraAdmin2026!', 'superadmin', 400);
-  await insertUser('Jules Ferrand', 'designer@aura.studio', 'AuraDesign2026!', 'admin', 380);
+  const adminEmail = (process.env.SEED_ADMIN_EMAIL ?? '').trim() || 'admin@aura.studio';
+  await insertUser('Ava Laurent', adminEmail, seedPassword('SEED_ADMIN_PASSWORD', adminEmail, log), 'superadmin', 400);
+  await insertUser('Jules Ferrand', 'designer@aura.studio', seedPassword('SEED_DESIGNER_PASSWORD', 'designer@aura.studio', log), 'admin', 380);
+  const customerPassword = seedPassword('SEED_CUSTOMER_PASSWORD', 'Sample customers', log);
   const customerIds: string[] = [];
   for (let i = 0; i < CUSTOMERS.length; i++) {
-    customerIds.push(await insertUser(CUSTOMERS[i].name, CUSTOMERS[i].email, CUSTOMER_PASSWORD, 'customer', 150 - i * 6));
+    customerIds.push(await insertUser(CUSTOMERS[i].name, CUSTOMERS[i].email, customerPassword, 'customer', 150 - i * 6));
   }
 
   // Coupons
